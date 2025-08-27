@@ -1,0 +1,342 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+</head>
+<body>
+    <header class="header">
+        <div class="logohos">
+            <a href="#" class="logo"><img src="{% static 'images/lwlogo.png' %}" alt="Logo"></a>
+        <nav class="navbar">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'clinical_services' %}"> Clinical Services</a>
+            <a href="{% url 'blog_review' %}">Blogs/Review</a>
+            <a href="{% url 'doctor_list' %}">Our Doctors</a>
+            <a href="{% url 'lifecheck' %}">LifeCheck</a>
+
+        <div class="dropdown">
+            <a href="#" class="dropbtn">Specialities<span class="dropdown-icon">▾</span></a>
+        <div class="dropdown-content">
+            <a href="#" onclick="showPopup('general-specialities')">General Specialities</a>
+            <a href="#" onclick="showPopup('super-specialities')">Super Specialities</a>
+        </div>
+
+        </nav>
+        <div class="plogin">
+            <a href="{% url 'login' %}"><button>Patient/AdminLogin</button></a>
+        </div>
+        </div>   
+    </header>
+     
+    <div class="bookpointmentform">
+    <form action="{% url 'book_appointment' %}" method="POST">
+        {% csrf_token %}   
+        <h2>Book Your Appointment</h2>
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p class="{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+        <input type="text" id="name" name="name" placeholder="Your Name" required><br>
+        <input type="email" id="email" name="email" placeholder="Your Email" required><br>
+        <input list="departments" id="department" name="department" placeholder="Select Department" required>
+    <datalist id="departments">
+        <option value="Cardiology">
+        <option value="Orthopedics">
+        <option value="Neurology">
+        <option value="Pediatrics">
+        <option value="General Medicine">
+        <option value="Dermatology">
+        <option value="Gynecology">
+        <option value="ENT (Ear, Nose, Throat)">
+        <option value="Urology">
+        <option value="Endocrinology">
+        <option value="Gastroenterology">
+        <option value="Oncology">
+        <option value="Psychiatry">
+        <option value="Pulmonology">
+        <option value="Nephrology">
+    </datalist><br>
+        <input type="tel" id="phone" name="phone" placeholder="Your Phone Number" required><br>
+        <input type="date" id="date" name="date" required><br>
+        <input type="time" id="time" name="time" required><br>
+        <button type="submit">Book Now</button>
+    </form>
+    </div>
+    {% if appointment %}
+<!-- Modal Backdrop -->
+<div id="receiptModal" class="modal" style="display: block; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000;">
+
+    <!-- Modal Content -->
+    <div class="receipt-container" id="receipt-content" style="background-color: #fff; max-width: 450px; margin: 10% auto; padding: 20px; border-radius: 10px; position: relative; text-align: center; box-shadow: 0 0 15px rgba(0,0,0,0.3);">
+        <span onclick="closeReceipt()" style="position: absolute; top: 10px; right: 15px; font-size: 22px; cursor: pointer;">&times;</span>
+        <h2>Appointment Receipt</h2>
+        <p><strong>Name:</strong> {{ appointment.name }}</p>
+        <p><strong>Email:</strong> {{ appointment.email }}</p>
+        <p><strong>Department:</strong> {{ appointment.department }}</p>
+        <p><strong>Phone:</strong> {{ appointment.phone }}</p>
+        <p><strong>Date:</strong> {{ appointment.date }}</p>
+        <p><strong>Time:</strong> {{ appointment.time }}</p>
+        <button onclick="downloadReceipt()" style="margin-top: 10px; padding: 10px 20px; background-color: #0066cc; color: white; border: none; border-radius: 5px;">Download Receipt</button>
+    </div>
+</div>
+
+<script>
+    function closeReceipt() {
+        document.getElementById('receiptModal').style.display = 'none';
+    }
+
+   
+async function downloadReceipt() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    const element = document.getElementById('receipt-content');
+
+    // Convert the HTML element to canvas using html2canvas
+    const canvas = await html2canvas(element);
+
+    // Convert canvas to image data (PNG)
+    const imgData = canvas.toDataURL('image/png');
+
+    // Calculate width and height for the PDF page (A4 size: 210mm x 297mm)
+    const pdfWidth = 210; // mm
+    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+
+    // Add the image to PDF at position (0,0) with calculated size
+    doc.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+
+    // Save the generated PDF
+    doc.save("appointment_receipt.pdf");
+}
+
+</script>
+{% endif %}
+
+<style>
+ form {
+    background: white;
+    padding: 2rem;
+    width: 25rem;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin: 3% auto;
+}
+form h2 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    color: rgb(82, 129, 133);
+}
+form input,
+form datalist {
+    width: 90%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.3s ease-in-out;
+}
+form input:focus {
+    border-color: rgb(82, 129, 133);
+}
+form input[type="date"],
+form input[type="time"] {
+    cursor: pointer;
+}
+form button {
+    width: 100%;
+    padding: 12px;
+    background: rgb(82, 129, 133);
+    color: white;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+form button:hover {
+    background: rgb(70, 110, 115);
+}
+ </style>
+
+    <div id="specialities-popup" class="popup-overlay">
+        <div class="popup-content">
+            <span class="close-btn" onclick="hidePopup()">&times;</span>
+            <h2 id="popup-title"></h2>
+
+            <section id="general-specialities" class="specialities" style="display: none;">
+                <div class="speciality">
+                    <img src="images/generalmedicine.jpg" alt="General Medicine">
+                    <h4>General Medicine</h4>
+                    <p>Diagnosis, prevention, and treatment of common diseases like fever, infections, and diabetes.</p>
+                </div>
+                <div class="speciality">
+                    <img src="images/pediatrics.jpg" alt="Pediatrics">
+                    <h4>Pediatrics</h4>
+                    <p>Healthcare for infants, children, and teenagers, including vaccinations and disease management.</p>
+                </div>
+                <div class="speciality">
+                    <img src="images/dermatology.jpeg" alt="Dermatology">
+                    <h4>Dermatology</h4>
+                    <p>Treatment of skin, hair, and nail conditions such as acne, eczema, and hair loss.</p>
+                </div>
+                <div class="speciality">
+                    <img src="images/Internal Medicine.jpeg" alt="Internal Medicine">
+                    <h4>Internal Medicine</h4>
+                    <p>Comprehensive diagnosis and treatment of adult diseases.</p>
+                </div>
+                <div class="speciality">
+                    <img src="images/Obstetrics & Gynecology.jpeg" alt="Obstetrics & Gynecology">
+                    <h4>Obstetrics & Gynecology</h4>
+                    <p>Women's reproductive health, pregnancy, and childbirth.</p>
+                </div>
+                <div class="speciality">
+                    <img src="images/ENT.jpeg" alt="ENT">
+                    <h4>ENT (Ear, Nose, and Throat)</h4>
+                    <p>Treatment for ear infections, sinus problems, and throat disorders.</p>
+                </div>
+                <div class="speciality">
+                    <img src="images/Ophthalmology.jpeg" alt="Ophthalmology">
+                    <h4>Ophthalmology</h4>
+                    <p>Diagnosis and treatment of eye diseases and vision problems.</p>
+                </div>
+            </section>
+    
+            <section id="super-specialities" class="specialities" style="display: none;">
+                <div class="speciality">
+                    <img src="images/Cardiology.jpg" alt="Cardiology">
+                    <h4>Cardiology</h4>
+                    <p>Diagnosis and treatment of heart diseases, including heart attacks and hypertension.</p>
+                </div>
+                <div class="speciality">
+                    <img src="images/Neurology.jpg" alt="Neurology">
+                    <h4>Neurology</h4>
+                    <p>Specialized in brain and nervous system disorders such as strokes, epilepsy, and Parkinson's.</p>
+                </div>
+                <div class="speciality">
+                    <img src="images/Oncology.png" alt="Oncology">
+                    <h4>Oncology</h4>
+                    <p>Cancer diagnosis and treatment, including chemotherapy and radiation therapy.</p>
+                </div>
+                <div class="speciality">
+                    <img src="images/nephrology.jpg" alt="Nephrology">
+                    <h4>Nephrology</h4>
+                    <p>Treatment of kidney-related diseases and dialysis.</p>
+                </div>
+                <div class="speciality">
+                    <img src="images/gastroenterology.jpg" alt="Gastroenterology">
+                    <h4>Gastroenterology</h4>
+                    <p>Digestive system disorders, including liver and pancreas diseases.</p>
+                </div>
+                <div class="speciality">
+                    <img src="images/pulmonology.jpg" alt="Pulmonology">
+                    <h4>Pulmonology</h4>
+                    <p>Treatment of lung diseases like asthma, COPD, and lung infections.</p>
+                </div>
+                <div class="speciality">
+                    <img src="images/rheumatology.jpg" alt="Rheumatology">
+                    <h4>Rheumatology</h4>
+                    <p>Treatment of arthritis, autoimmune diseases, and joint disorders.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{% static 'js/index.js' %}"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+        const today = new Date().toISOString().split("T")[0];
+        document.getElementById("date").setAttribute("min", today);
+        document.getElementById("date").addEventListener("change", function () {
+        const selectedDate = new Date(this.value);
+        const todayDate = new Date();
+        const timeInput = document.getElementById("time");
+        if (
+            selectedDate.getFullYear() === todayDate.getFullYear() &&
+            selectedDate.getMonth() === todayDate.getMonth() &&
+            selectedDate.getDate() === todayDate.getDate()
+        ) {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const currentTime = `${hours}:${minutes}`;
+            timeInput.setAttribute("min", currentTime);
+        } else {
+            timeInput.removeAttribute("min");
+        }
+    });
+    
+            document.querySelector("form").addEventListener("submit", function (event) {
+                event.preventDefault();
+                const name = document.querySelector("input[name='name']").value.trim();
+                const email = document.querySelector("input[name='email']").value.trim();
+                const phone = document.querySelector("input[name='phone']").value.trim();
+                const department = document.querySelector("input[name='department']").value.trim();
+                const date = document.querySelector("input[name='date']").value.trim();
+                const time = document.querySelector("input[name='time']").value.trim();
+                const namePattern = /^[A-Za-z\s]+$/;
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                const phonePattern = /^[0-9]{10}$/;
+                if (!name || !email || !phone || !department || !date || !time) {
+                    alert("⚠️ Please fill out all fields.");
+                    return;
+                }
+                if (!namePattern.test(name)) {
+                    alert("❌ Please enter a valid name (letters and spaces only).");
+                    return;
+                }
+                if (!emailPattern.test(email)) {
+                    alert("❌ Please enter a valid email address.");
+                    return;
+                }
+                if (!phonePattern.test(phone)) {
+                    alert("❌ Please enter a valid 10-digit phone number.");
+                    return;
+                }
+                const validDepartments = [
+                    "Cardiology", "Orthopedics", "Neurology", "Pediatrics", "General Medicine",
+                    "Dermatology", "Gynecology", "ENT (Ear, Nose, Throat)", "Urology",
+                    "Endocrinology", "Gastroenterology", "Oncology", "Psychiatry",
+                    "Pulmonology", "Nephrology"
+                ];
+                if (!validDepartments.includes(department)) {
+                    alert("❌ Please select a valid department from the list.");
+                    return;
+                }
+                
+                this.submit();
+            });
+        });
+    </script>
+    
+    
+<script>
+    function showPopup(specialityId) {
+        document.getElementById("specialities-popup").style.display = "block";
+        document.querySelectorAll(".specialities").forEach(section => section.style.display = "none");
+        document.getElementById(specialityId).style.display = "block";
+        document.getElementById("popup-title").innerText =
+        specialityId === "general-specialities" ? "General Specialities" : "Super Specialities";
+    }
+
+    function hidePopup() {
+        document.getElementById("specialities-popup").style.display = "none";
+    }
+</script>
+    
+</body>
+</html>

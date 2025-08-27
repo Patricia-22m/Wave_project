@@ -1,0 +1,100 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointment Confirmed</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f7f7f7;
+            margin-left: 30%;
+        }
+        #receipt-content {
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        hr {
+            margin: 20px 0;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+        h3 {
+            margin-bottom: 10px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+{% if appointment %}
+    <div id="receipt-content">
+        <h2>Appointment Confirmed!</h2>
+        <p><strong>Doctor:</strong> {{ appointment.doctor_name }}</p>
+        <p><strong>Patient:</strong> {{ appointment.patient_name }}</p>
+        <p><strong>Email:</strong> {{ appointment.patient_email }}</p>
+        <p><strong>Date:</strong> {{ appointment.date }}</p>
+        <p><strong>Time:</strong> {{ appointment.time }}</p>
+
+        <hr />
+
+        <p style="color: green; font-weight: bold;">Your appointment has been successfully booked!</p>
+
+        <h3>Required Documents</h3>
+        <ul>
+            <li>Valid ID Proof (e.g., Passport, Driver's License)</li>
+            <li>Insurance Card (if applicable)</li>
+            <li>Previous Medical Records</li>
+            <li>Referral Letter (if required)</li>
+        </ul>
+    </div>
+
+    <button onclick="downloadReceipt()">Download Receipt</button>
+    <button onclick="goBack()" style="margin-left: 10px; background-color: #6c757d;">Back</button>-
+
+    <script>
+    async function downloadReceipt() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+        const element = document.getElementById('receipt-content');
+        const canvas = await html2canvas(element);
+        const imgData = canvas.toDataURL('image/png');
+        const pdfWidth = 210;
+        const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+        doc.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+        doc.save("Doctorsappointment_receipt.pdf");
+    }
+    function goBack() {
+    window.history.back(); // Goes to the previous page
+}
+    </script>
+{% else %}
+    <p>No appointment data available.</p>
+{% endif %}
+
+</body>
+</html>

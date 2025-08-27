@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+    .container {
+    max-width: 1000px;
+    margin-top: 10%;
+    margin-bottom: 10%;
+    margin-left: 10%;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+h1 {
+    color: #2c3e50;
+    margin-top: 8%;
+}
+.dashboard {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    text-align: left;
+}
+.action-links {
+    width: 25%;
+}
+.action-links h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+.action-links a {
+    display: block;
+    background: rgb(82, 129, 133);
+    color: white;
+    padding: 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    margin: 5px 0;
+    font-weight: bold;
+}
+.action-links a:hover {
+    background: rgb(94, 109, 110);
+}
+.logout-btn {
+    display: block;
+    width: 25%;
+    height: 30%;
+    padding: 10px;
+    background-color: rgb(82, 129, 133);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 1rem;
+    margin-top: 10px;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+.logout-btn:hover {
+    background-color: rgb(74, 95, 97);
+}
+.patient-history {
+    width: 75%;
+}
+.patient-history h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+.patient-history table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.patient-history th, .patient-history td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+}
+.patient-history th {
+    background-color: #ecf0f1;
+}
+@media (max-width: 768px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .action-links,
+    .patient-history {
+        width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome, To Your Medical History!</h1>
+        <div class="action-links">
+            <h2>Actions</h2>
+            <a href="{% url 'book_appointment' %}">Book an Appointment</a>
+            <a href="{% url 'doctor_list' %}">Book a Doctor's Appointment</a>
+            <a href="{% url 'lifecheck' %}">Book a Test</a>
+        </div>
+        <div class="patient-history">
+            <h3>Your Comprehensive Medical History</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                     {% for record in medical_history %}
+                <tr>
+                    <td>{{ record.date }}</td>
+                    <td>{{ record.get_type_display }}</td>
+                    <td>{{ record.description }}</td>
+                    <td>{{ record.status }}</td>
+                </tr>
+            {% endfor %}
+                    <tr>
+                        <td>2025-04-20</td>
+                        <td>Appointment</td>
+                        <td>Consultation with Dr. Smith for a health checkup</td>
+                        <td>Completed</td>
+                    </tr>
+                    <tr>
+                        <td>2025-03-15</td>
+                        <td>Test</td>
+                        <td>Blood Test for Vitamin D deficiency</td>
+                        <td>Completed</td>
+                    </tr>
+                    <tr>
+                        <td>2025-02-10</td>
+                        <td>Prescription</td>
+                        <td>Prescription for painkillers (Paracetamol)</td>
+                        <td>Filled</td>
+                    </tr>
+                    <tr>
+                        <td>2024-12-05</td>
+                        <td>Condition</td>
+                        <td>Diagnosed with Hypertension</td>
+                        <td>Ongoing</td>
+                    </tr>
+                    <tr>
+                        <td>2023-06-15</td>
+                        <td>Surgery</td>
+                        <td>Appendectomy surgery due to acute appendicitis</td>
+                        <td>Completed</td>
+                    </tr>
+                    <tr>
+                        <td>2022-11-10</td>
+                        <td>Vaccination</td>
+                        <td>COVID-19 vaccination (2nd dose)</td>
+                        <td>Completed</td>
+                    </tr>
+                </tbody>
+            </table>
+        <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+</body>
+</html>

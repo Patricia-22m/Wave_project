@@ -1,0 +1,703 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeWave Hospital</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://kit.fontawesome.com/YOUR_KIT_CODE.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header class="header">
+        <div class="logohos">
+                <a href="#" class="logo"><img src="{% static 'images/lwlogo.png' %}"></a>
+       <nav class="navbar">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About Us</a>
+                <a href="{% url 'clinical_services' %}"> Clinical Services</a>
+                <a href="{% url 'blog_review' %}">Blogs/Review</a>
+                <a href="{% url 'doctor_list' %}">Our Doctors</a>
+                <a href="{% url 'lifecheck' %}">LifeCheck</a>
+
+        <div class="dropdown">
+                <a href="#" class="dropbtn">Specialities <span class="dropdown-icon">▾</span></a>                    
+                <div class="dropdown-content">
+                    <a href="#" onclick="showPopup('general-specialities')">General Specialities</a>
+                    <a href="#" onclick="showPopup('super-specialities')">Super Specialities</a>
+                </div>     
+        </nav>
+        <div>
+        <div class="plogin">
+        <a href="{% url 'login' %}"><button>Patient/AdminLogin</button></a>
+        </div>
+        </div>   
+    </header>
+
+    <div id="specialities-popup" class="popup-overlay">
+        <div class="popup-content">
+            <span class="close-btn" onclick="hidePopup()">&times;</span>
+            <h2 id="popup-title"></h2>
+
+            <section id="general-specialities" class="specialities" style="display: none;">
+                <div class="speciality">
+                    <img src="{% static 'images/generalmedicine.jpg' %}" alt="General Medicine">
+                    <h4>General Medicine</h4>
+                    <p>Diagnosis, prevention, and treatment of common diseases like fever, infections, and diabetes.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/pediatrics.jpg' %}" alt="Pediatrics">
+                    <h4>Pediatrics</h4>
+                    <p>Healthcare for infants, children, and teenagers, including vaccinations and disease management.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/dermatology.jpeg' %}" alt="Dermatology">
+                    <h4>Dermatology</h4>
+                    <p>Treatment of skin, hair, and nail conditions such as acne, eczema, and hair loss.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Internal Medicine.jpeg' %}" alt="Internal Medicine">
+                    <h4>Internal Medicine</h4>
+                    <p>Comprehensive diagnosis and treatment of adult diseases.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Obstetrics & Gynecology.jpeg' %}" alt="Obstetrics & Gynecology">
+                    <h4>Obstetrics & Gynecology</h4>
+                    <p>Women's reproductive health, pregnancy, and childbirth.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/ENT.jpeg' %}" alt="ENT">
+                    <h4>ENT (Ear, Nose, and Throat)</h4>
+                    <p>Treatment for ear infections, sinus problems, and throat disorders.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Ophthalmology.jpeg' %}" alt="Ophthalmology">
+                    <h4>Ophthalmology</h4>
+                    <p>Diagnosis and treatment of eye diseases and vision problems.</p>
+                </div>
+            </section>
+    
+            <section id="super-specialities" class="specialities" style="display: none;">
+                <div class="speciality">
+                    <img src="{% static 'images/Cardiology.jpg' %}" alt="Cardiology">
+                    <h4>Cardiology</h4>
+                    <p>Diagnosis and treatment of heart diseases, including heart attacks and hypertension.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Neurology.jpg' %}" alt="Neurology">
+                    <h4>Neurology</h4>
+                    <p>Specialized in brain and nervous system disorders such as strokes, epilepsy, and Parkinson's.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Oncology.png' %}" alt="Oncology">
+                    <h4>Oncology</h4>
+                    <p>Cancer diagnosis and treatment, including chemotherapy and radiation therapy.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/nephrology.jpg' %}" alt="Nephrology">
+                    <h4>Nephrology</h4>
+                    <p>Treatment of kidney-related diseases and dialysis.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/gastroenterology.jpg' %}" alt="Gastroenterology">
+                    <h4>Gastroenterology</h4>
+                    <p>Digestive system disorders, including liver and pancreas diseases.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/pulmonology.jpg' %}" alt="Pulmonology">
+                    <h4>Pulmonology</h4>
+                    <p>Treatment of lung diseases like asthma, COPD, and lung infections.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/rheumatology.jpg' %}" alt="Rheumatology">
+                    <h4>Rheumatology</h4>
+                    <p>Treatment of arthritis, autoimmune diseases, and joint disorders.</p>
+                </div>
+            </section>
+        </div>
+    </div> 
+    
+    <section id="doctor-list">
+        <h2>Our Doctors</h2>
+        <div class="doctor-grid">
+            <div class="doctor-card">
+                <img src="{% static 'images/doctor1.webp' %}" class="doctor-image" alt="Dr. David Macsen" />
+                <h3 class="doctor-name">Dr. David Macsen</h3>
+                <p class="doctor-specialty">Cardiologist</p>
+                <button class="profilebtn">View Profile</button>
+            </div>
+            <div class="doctor-card">
+                <img src="{% static 'images/doctor3.jpeg' %}" class="doctor-image" alt="Dr. Dan" />
+                <h3 class="doctor-name">Dr. Dan</h3>
+                <p class="doctor-specialty">Pulmonologist</p>
+                <button class="profilebtn">View Profile</button>
+            </div>
+            <div class="doctor-card">
+                <img src="{% static 'images/doctor13.png' %}" class="doctor-image" alt="Dr. Mamtha" />
+                <h3 class="doctor-name">Dr. Mamtha</h3>
+                <p class="doctor-specialty">Dermatologist</p>
+                <button class="profilebtn">View Profile</button>
+            </div>
+            <div class="doctor-card">
+                <img src="{% static 'images/doctor4.jpeg' %}" class="doctor-image" alt="Dr. Benita" />
+                <h3 class="doctor-name">Dr. Benita</h3>
+                <p class="doctor-specialty">Neurologist</p>
+                <button class="profilebtn">View Profile</button>
+            </div>
+            <div class="doctor-card">
+                <img src="{% static 'images/doctor14.jpeg' %}" class="doctor-image" alt="Dr. Beckham" />
+                <h3 class="doctor-name">Dr. Beckham</h3>
+                <p class="doctor-specialty">Orthopedic Surgeon</p>
+                <button class="profilebtn">View Profile</button>
+            </div>
+            <div class="doctor-card">
+                <img src="{% static 'images/doctor12.png' %}" class="doctor-image" alt="Dr. Rebekah" />
+                <h3 class="doctor-name">Dr. Rebekah</h3>
+                <p class="doctor-specialty">Nephrologist</p>
+                <button class="profilebtn">View Profile</button>
+            </div>
+            <div class="doctor-card">
+                <img src="{% static 'images/doctor 6.jpg' %}" class="doctor-image" alt="Dr. Lawrence" />
+                <h3 class="doctor-name">Dr. Lawrence</h3>
+                <p class="doctor-specialty">Endocrinologist</p>
+                <button class="profilebtn">View Profile</button>
+            </div>
+            <div class="doctor-card">
+                <img src="{% static 'images/doctorr5.jpeg' %}" class="doctor-image" alt="Dr. Patricia" />
+                <h3 class="doctor-name">Dr. Patricia</h3>
+                <p class="doctor-specialty">Gynecologist</p>
+                <button class="profilebtn">View Profile</button>
+            </div>
+            <div class="doctor-card">
+                <img src="{% static 'images/doctor15.jpg' %}" class="doctor-image" alt="Dr. Rufus" />
+                <h3 class="doctor-name">Dr. Rufus</h3>
+                <p class="doctor-specialty">Endocrinologist</p>
+                <button class="profilebtn">View Profile</button>
+            </div>
+            <div class="doctor-card">
+                <img src="{% static 'images/doctor16.jpeg' %}" class="doctor-image" alt="Dr. Blessy" />
+                <h3 class="doctor-name">Dr. Blessy</h3>
+                <p class="doctor-specialty">Endocrinologist</p>
+                <button class="profilebtn">View Profile</button>
+            </div>
+
+        </div>
+        <div id="profileModal-1" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal(1)">&times;</span>
+                <h2>Dr. David Macsen</h2>
+                <p><strong>Specialty:</strong> Cardiologist</p>
+                <p><strong>Experience:</strong> 12 years</p>
+                <p>Experienced heart specialist focused on advanced cardiac care.</p>
+                <h3>Book an Appointment</h3>
+                <form method="POST" action="{% url 'doctor_list' %}">
+    {% csrf_token %}
+    <input type="hidden" name="doctor_name" value="Dr. David Macsen">
+
+    <input type="text" name="patient_name" placeholder="Your Name" value="{{ form.patient_name.value|default:'' }}">
+    {% if form.patient_name.errors %}
+        <div class="error">{{ form.patient_name.errors.0 }}</div>
+    {% endif %}
+
+    <input type="email" name="patient_email" placeholder="Your Email" value="{{ form.patient_email.value|default:'' }}">
+    {% if form.patient_email.errors %}
+        <div class="error">{{ form.patient_email.errors.0 }}</div>
+    {% endif %}
+
+    <input type="date" name="date" value="{{ form.date.value|default:'' }}">
+    {% if form.date.errors %}
+        <div class="error">{{ form.date.errors.0 }}</div>
+    {% endif %}
+
+    <input type="time" name="time" value="{{ form.time.value|default:'' }}">
+    {% if form.time.errors %}
+        <div class="error">{{ form.time.errors.0 }}</div>
+    {% endif %}
+
+    <button type="submit">Book Appointment</button>
+</form>
+        </div>
+        </div>
+        <!-- Dr. Dan -->
+        <div id="profileModal-2" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal(2)">&times;</span>
+                <h2>Dr. Dan</h2>
+                <p><strong>Specialty:</strong> Pulmonologist</p>
+                <p><strong>Experience:</strong> 10 years</p>
+                <p>Specialist in respiratory health and chronic lung conditions.</p>
+                <h3>Book an Appointment</h3>
+                
+               <form method="POST" action="{% url 'doctor_list' %}">
+    {% csrf_token %}
+    <input type="hidden" name="doctor_name" value="Dr. Dan">
+
+    <input type="text" name="patient_name" placeholder="Your Name" value="{{ form.patient_name.value|default:'' }}">
+    {% if form.patient_name.errors %}
+        <div class="error">{{ form.patient_name.errors.0 }}</div>
+    {% endif %}
+
+    <input type="email" name="patient_email" placeholder="Your Email" value="{{ form.patient_email.value|default:'' }}">
+    {% if form.patient_email.errors %}
+        <div class="error">{{ form.patient_email.errors.0 }}</div>
+    {% endif %}
+
+    <input type="date" name="date" value="{{ form.date.value|default:'' }}">
+    {% if form.date.errors %}
+        <div class="error">{{ form.date.errors.0 }}</div>
+    {% endif %}
+
+    <input type="time" name="time" value="{{ form.time.value|default:'' }}">
+    {% if form.time.errors %}
+        <div class="error">{{ form.time.errors.0 }}</div>
+    {% endif %}
+
+    <button type="submit">Book Appointment</button>
+
+</form>
+            </div>
+        </div>
+        <!-- Dr. Mamtha -->
+        <div id="profileModal-3" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal(3)">&times;</span>
+                <h2>Dr. Mamtha</h2>
+                <p><strong>Specialty:</strong> Dermatologist</p>
+                <p><strong>Experience:</strong> 8 years</p>
+                <p>Expert in treating all skin-related disorders with care and precision.</p>
+                <h3>Book an Appointment</h3>
+                  
+                <form method="POST" action="{% url 'doctor_list' %}">
+    {% csrf_token %}
+    <input type="hidden" name="doctor_name" value="Dr. Mamtha">
+
+    <input type="text" name="patient_name" placeholder="Your Name" value="{{ form.patient_name.value|default:'' }}">
+    {% if form.patient_name.errors %}
+        <div class="error">{{ form.patient_name.errors.0 }}</div>
+    {% endif %}
+
+    <input type="email" name="patient_email" placeholder="Your Email" value="{{ form.patient_email.value|default:'' }}">
+    {% if form.patient_email.errors %}
+        <div class="error">{{ form.patient_email.errors.0 }}</div>
+    {% endif %}
+
+    <input type="date" name="date" value="{{ form.date.value|default:'' }}">
+    {% if form.date.errors %}
+        <div class="error">{{ form.date.errors.0 }}</div>
+    {% endif %}
+
+    <input type="time" name="time" value="{{ form.time.value|default:'' }}">
+    {% if form.time.errors %}
+        <div class="error">{{ form.time.errors.0 }}</div>
+    {% endif %}
+
+    <button type="submit">Book Appointment</button>
+</form>
+            </div>
+        </div>
+        <!-- Dr. Benita -->
+        <div id="profileModal-4" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal(4)">&times;</span>
+                <h2>Dr. Benita</h2>
+                <p><strong>Specialty:</strong> Neurologist</p>
+                <p><strong>Experience:</strong> 15 years</p>
+                <p>Providing care for neurological conditions with a holistic approach.</p>
+                
+                <h3>Book an Appointment</h3>
+<form method="POST" action="{% url 'doctor_list' %}">
+    {% csrf_token %}
+    <input type="hidden" name="doctor_name" value="Dr. Benita">
+
+    <input type="text" name="patient_name" placeholder="Your Name" value="{{ form.patient_name.value|default:'' }}">
+    {% if form.patient_name.errors %}
+        <div class="error">{{ form.patient_name.errors.0 }}</div>
+    {% endif %}
+
+    <input type="email" name="patient_email" placeholder="Your Email" value="{{ form.patient_email.value|default:'' }}">
+    {% if form.patient_email.errors %}
+        <div class="error">{{ form.patient_email.errors.0 }}</div>
+    {% endif %}
+
+    <input type="date" name="date" value="{{ form.date.value|default:'' }}">
+    {% if form.date.errors %}
+        <div class="error">{{ form.date.errors.0 }}</div>
+    {% endif %}
+
+    <input type="time" name="time" value="{{ form.time.value|default:'' }}">
+    {% if form.time.errors %}
+        <div class="error">{{ form.time.errors.0 }}</div>
+    {% endif %}
+
+    <button type="submit">Book Appointment</button>
+</form>
+        </div>
+        </div>
+<!-- Dr. Beckham -->
+<div id="profileModal-5" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal(5)">&times;</span>
+        <h2>Dr. Beckham</h2>
+        <p><strong>Specialty:</strong> Orthopedic Surgeon</p>
+        <p><strong>Experience:</strong> 18 years</p>
+        <p>Highly skilled in joint replacements and orthopedic trauma care.</p>
+        <h3>Book an Appointment</h3>
+        
+        <form method="POST" action="{% url 'doctor_list' %}">
+    {% csrf_token %}
+    <input type="hidden" name="doctor_name" value="Dr. Beckham">
+
+    <input type="text" name="patient_name" placeholder="Your Name" value="{{ form.patient_name.value|default:'' }}">
+    {% if form.patient_name.errors %}
+        <div class="error">{{ form.patient_name.errors.0 }}</div>
+    {% endif %}
+
+    <input type="email" name="patient_email" placeholder="Your Email" value="{{ form.patient_email.value|default:'' }}">
+    {% if form.patient_email.errors %}
+        <div class="error">{{ form.patient_email.errors.0 }}</div>
+    {% endif %}
+
+    <input type="date" name="date" value="{{ form.date.value|default:'' }}">
+    {% if form.date.errors %}
+        <div class="error">{{ form.date.errors.0 }}</div>
+    {% endif %}
+
+    <input type="time" name="time" value="{{ form.time.value|default:'' }}">
+    {% if form.time.errors %}
+        <div class="error">{{ form.time.errors.0 }}</div>
+    {% endif %}
+
+    <button type="submit">Book Appointment</button>
+</form>
+
+    </div>
+</div>
+<!-- Dr. Rebekah -->
+<div id="profileModal-6" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal(6)">&times;</span>
+        <h2>Dr. Rebekah</h2>
+        <p><strong>Specialty:</strong> Nephrologist</p>
+        <p><strong>Experience:</strong> 11 years</p>
+        <p>Dedicated to kidney health and dialysis care management.</p>
+        <h3>Book an Appointment</h3>
+    
+        <form method="POST" action="{% url 'doctor_list' %}">
+    {% csrf_token %}
+    <input type="hidden" name="doctor_name" value="Dr. Rebekah">
+
+    <input type="text" name="patient_name" placeholder="Your Name" value="{{ form.patient_name.value|default:'' }}">
+    {% if form.patient_name.errors %}
+        <div class="error">{{ form.patient_name.errors.0 }}</div>
+    {% endif %}
+
+    <input type="email" name="patient_email" placeholder="Your Email" value="{{ form.patient_email.value|default:'' }}">
+    {% if form.patient_email.errors %}
+        <div class="error">{{ form.patient_email.errors.0 }}</div>
+    {% endif %}
+
+    <input type="date" name="date" value="{{ form.date.value|default:'' }}">
+    {% if form.date.errors %}
+        <div class="error">{{ form.date.errors.0 }}</div>
+    {% endif %}
+
+    <input type="time" name="time" value="{{ form.time.value|default:'' }}">
+    {% if form.time.errors %}
+        <div class="error">{{ form.time.errors.0 }}</div>
+    {% endif %}
+
+    <button type="submit">Book Appointment</button>
+</form>
+    </div>
+</div>
+<!-- Dr. Lawrence -->
+<div id="profileModal-7" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal(7)">&times;</span>
+        <h2>Dr. Lawrence</h2>
+        <p><strong>Specialty:</strong> Endocrinologist</p>
+        <p><strong>Experience:</strong> 13 years</p>
+        <p>Focused on hormonal disorders and diabetes management.</p>,
+        <h3>Book an Appointment</h3>
+        
+       <form method="POST" action="{% url 'doctor_list' %}">
+    {% csrf_token %}
+    <input type="hidden" name="doctor_name" value="Dr. Lawrence">
+
+    <input type="text" name="patient_name" placeholder="Your Name" value="{{ form.patient_name.value|default:'' }}">
+    {% if form.patient_name.errors %}
+        <div class="error">{{ form.patient_name.errors.0 }}</div>
+    {% endif %}
+
+    <input type="email" name="patient_email" placeholder="Your Email" value="{{ form.patient_email.value|default:'' }}">
+    {% if form.patient_email.errors %}
+        <div class="error">{{ form.patient_email.errors.0 }}</div>
+    {% endif %}
+
+    <input type="date" name="date" value="{{ form.date.value|default:'' }}">
+    {% if form.date.errors %}
+        <div class="error">{{ form.date.errors.0 }}</div>
+    {% endif %}
+
+    <input type="time" name="time" value="{{ form.time.value|default:'' }}">
+    {% if form.time.errors %}
+        <div class="error">{{ form.time.errors.0 }}</div>
+    {% endif %}
+
+    <button type="submit">Book Appointment</button>
+</form>
+    </div>
+</div>
+<!-- Dr. Patricia -->
+<div id="profileModal-8" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal(8)">&times;</span>
+        <h2>Dr. Patricia</h2>
+        <p><strong>Specialty:</strong> Gynecologist</p>
+        <p><strong>Experience:</strong> 14 years</p>
+        <p>Expert in women’s health, pregnancy, and reproductive issues.</p>
+        <h3>Book an Appointment</h3>
+       
+        <form method="POST" action="{% url 'doctor_list' %}">
+    {% csrf_token %}
+    <input type="hidden" name="doctor_name" value="Dr. Patricia">
+
+    <input type="text" name="patient_name" placeholder="Your Name" value="{{ form.patient_name.value|default:'' }}">
+    {% if form.patient_name.errors %}
+        <div class="error">{{ form.patient_name.errors.0 }}</div>
+    {% endif %}
+
+    <input type="email" name="patient_email" placeholder="Your Email" value="{{ form.patient_email.value|default:'' }}">
+    {% if form.patient_email.errors %}
+        <div class="error">{{ form.patient_email.errors.0 }}</div>
+    {% endif %}
+
+    <input type="date" name="date" value="{{ form.date.value|default:'' }}">
+    {% if form.date.errors %}
+        <div class="error">{{ form.date.errors.0 }}</div>
+    {% endif %}
+
+    <input type="time" name="time" value="{{ form.time.value|default:'' }}">
+    {% if form.time.errors %}
+        <div class="error">{{ form.time.errors.0 }}</div>
+    {% endif %}
+
+    <button type="submit">Book Appointment</button>
+</form>
+    </div>
+</div>
+<!-- Dr. Rufus -->
+<div id="profileModal-9" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal(9)">&times;</span>
+        <h2>Dr. Rufus</h2>
+        <p><strong>Specialty:</strong> Endocrinologist</p>
+        <p><strong>Experience:</strong> 9 years</p>
+        <p>Specialist in thyroid, adrenal, and diabetes care.</p>
+        <h3>Book an Appointment</h3>
+
+        <form method="POST" action="{% url 'doctor_list' %}">
+    {% csrf_token %}
+    <input type="hidden" name="doctor_name" value="Dr. Rufus">
+
+    <input type="text" name="patient_name" placeholder="Your Name" value="{{ form.patient_name.value|default:'' }}">
+    {% if form.patient_name.errors %}
+        <div class="error">{{ form.patient_name.errors.0 }}</div>
+    {% endif %}
+
+    <input type="email" name="patient_email" placeholder="Your Email" value="{{ form.patient_email.value|default:'' }}">
+    {% if form.patient_email.errors %}
+        <div class="error">{{ form.patient_email.errors.0 }}</div>
+    {% endif %}
+
+    <input type="date" name="date" value="{{ form.date.value|default:'' }}">
+    {% if form.date.errors %}
+        <div class="error">{{ form.date.errors.0 }}</div>
+    {% endif %}
+
+    <input type="time" name="time" value="{{ form.time.value|default:'' }}">
+    {% if form.time.errors %}
+        <div class="error">{{ form.time.errors.0 }}</div>
+    {% endif %}
+
+    <button type="submit">Book Appointment</button>
+</form>
+    </div>
+</div>
+<!-- Dr. Blessy -->
+<div id="profileModal-10" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal(10)">&times;</span>
+        <h2>Dr. Blessy</h2>
+        <p><strong>Specialty:</strong> Endocrinologist</p>
+        <p><strong>Experience:</strong> 7 years</p>
+        <p>Focused on pediatric endocrinology and hormonal disorders.</p>
+        <h3>Book an Appointment</h3>
+    
+       <form method="POST" action="{% url 'doctor_list' %}">
+    {% csrf_token %}
+   <input type="hidden" name="doctor_name" value="Dr. Blessy">
+
+    <input type="text" name="patient_name" placeholder="Your Name" value="{{ form.patient_name.value|default:'' }}">
+    {% if form.patient_name.errors %}
+        <div class="error">{{ form.patient_name.errors.0 }}</div>
+    {% endif %}
+
+    <input type="email" name="patient_email" placeholder="Your Email" value="{{ form.patient_email.value|default:'' }}">
+    {% if form.patient_email.errors %}
+        <div class="error">{{ form.patient_email.errors.0 }}</div>
+    {% endif %}
+
+    <input type="date" name="date" value="{{ form.date.value|default:'' }}">
+    {% if form.date.errors %}
+        <div class="error">{{ form.date.errors.0 }}</div>
+    {% endif %}
+
+    <input type="time" name="time" value="{{ form.time.value|default:'' }}">
+    {% if form.time.errors %}
+        <div class="error">{{ form.time.errors.0 }}</div>
+    {% endif %}
+
+    <button type="submit">Book Appointment</button>
+</form>
+    </div>
+</div>
+
+
+ 
+        <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h2>Contact Us</h2>
+                <p>123, LifeWave Hospital, Yelanka, <br>Bangalore-560043.</p>
+                <p>Email: <a href="mailto:lifewave@hospital.com">lifewave@hospital.com</a></p>
+                <p>Phone: +91 8078709796</p>
+            </div>
+            <div class="footer-section">
+                <h2>Quick Links</h2>
+                <ul>
+                    <li><a href="{% url 'clinical_services' %}">Services</a></li>
+                    <li><a href="{% url 'doctor_list' %}">Our Doctor</a></li>
+                    <li><a href="{% url 'book' %}">Book Appointment</a></li>
+                    <li><a href="{% url 'home' %}#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            <!-- <div class="footer-section">
+                <h2>Follow Us On</h2>
+                <div class="social-iconsfoot">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div> -->
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2025 Hospital Name. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+         <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+
+    <section class="locationlw">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18..."></iframe>
+    </section>
+
+  <script>
+    document.querySelectorAll('.profilebtn').forEach((btn, index) => {
+        btn.addEventListener('click', () => {
+            document.getElementById(`profileModal-${index + 1}`).style.display = 'block';
+        });
+    });
+    document.querySelectorAll('.bookbtn').forEach((btn, index) => {
+        btn.addEventListener('click', () => {
+            document.getElementById(`profileModal-${index + 1}`).style.display = 'none';
+            document.getElementById(`appointmentModal-${index + 1}`).style.display = 'block';
+        });
+    });
+    function closeModal(id, type) {
+        if (type === 'profile') {
+            document.getElementById(`profileModal-${id}`).style.display = 'none';
+        } else if (type === 'appointment') {
+            document.getElementById(`appointmentModal-${id}`).style.display = 'none';
+        }
+    }
+   window.onclick = function(event) {
+    document.querySelectorAll('.modal').forEach(modal => {
+        if (event.target === modal) {
+            modal.style.display = 'none';
+        }
+    });
+};
+document.querySelectorAll('.close').forEach(closeBtn => {
+    closeBtn.onclick = function() {
+        const modal = closeBtn.closest('.modal');
+        if (modal) {
+            modal.style.display = 'none';
+        }
+    };
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const today = new Date().toISOString().split("T")[0];
+    
+    // Set min on the #date element if it exists
+    const dateElem = document.getElementById("date");
+    if (dateElem) {
+        dateElem.setAttribute("min", today);
+    }
+
+    // Set min on all date inputs with class "appointment-date"
+    const dateInputs = document.querySelectorAll(".appointment-date");
+    dateInputs.forEach(input => {
+        input.setAttribute("min", today);
+    });
+
+    // Attach submit handler on all forms to validate date/time inputs
+    const forms = document.querySelectorAll("form");
+    forms.forEach(form => {
+        form.addEventListener("submit", e => {
+            const dateInput = form.querySelector(".appointment-date");
+            const timeInput = form.querySelector(".appointment-time");
+            if (!dateInput || !timeInput) return;
+            const dateValue = dateInput.value;
+            const timeValue = timeInput.value;
+            if (!dateValue) {
+                e.preventDefault();
+                alert("Please select a date for your appointment.");
+                return;
+            }
+            if (!timeValue) {
+                e.preventDefault();
+                alert("Please select a time for your appointment.");
+                return;
+            }
+            const selectedDateTime = new Date(`${dateValue}T${timeValue}`);
+            const now = new Date();
+            if (selectedDateTime <= now) {
+                e.preventDefault();
+                alert("Please select a future date and time for your appointment.");
+            }
+        });
+    });
+});
+</script>
+
+<script>
+    function showPopup(specialityId) {
+        document.getElementById("specialities-popup").style.display = "block";
+        document.querySelectorAll(".specialities").forEach(section => section.style.display = "none");
+        document.getElementById(specialityId).style.display = "block";
+        document.getElementById("popup-title").innerText =
+        specialityId === "general-specialities" ? "General Specialities" : "Super Specialities";
+    }
+    function hidePopup() {
+        document.getElementById("specialities-popup").style.display = "none";
+    }
+</script>
+    
+</body>
+</html>

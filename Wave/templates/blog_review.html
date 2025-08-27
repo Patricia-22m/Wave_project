@@ -1,0 +1,327 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeWave Hospital</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logohos">
+                <a href="#" class="logo"><img src="{% static 'images/lwlogo.png' %}"></a>
+        <nav class="navbar">
+            <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'about' %}">About Us</a>
+                <a href="{% url 'clinical_services' %}"> Clinical Services</a>
+                <a href="{% url 'blog_review' %}">Blogs/Review</a>
+                <a href="{% url 'doctor_list' %}">Our Doctors</a>
+                <a href="{% url 'lifecheck' %}">LifeCheck</a>
+
+        <div class="dropdown">
+                <a href="#" class="dropbtn">Specialities <span class="dropdown-icon">▾</span></a>                    
+                <div class="dropdown-content">
+                    <a href="#" onclick="showPopup('general-specialities')">General Specialities</a>
+                    <a href="#" onclick="showPopup('super-specialities')">Super Specialities</a>
+                </div>     
+        </nav>
+        <div>
+        <div class="plogin">
+        <a href="{% url 'login' %}"><button>Patient/AdminLogin</button></a>
+        </div>
+        </div>   
+    </header>
+   
+    <div class="blorecontainer">
+        <div class="section">
+            <div class="section-title">Blogs</div>
+            <div class="blog-container">
+                <div class="blog-item">
+                    <h3>Managing Stress for Better Health</h3>
+                    <video width="100%" controls>
+                        <source src="{% static 'images/stresslw.mp4' %}" type="video/mp4">
+                    </video>
+                </div>
+                <div class="blog-item">
+                    <h3>Understanding Common Heart Diseases</h3>
+                    <video width="100%" controls>
+                        <source src="{% static 'images/heartlw.mp4' %}" type="video/mp4">
+                    </video>
+                </div>
+                <div class="blog-item">
+                    <h3>Effective Exercise Routines</h3>
+                    <video width="100%" controls>
+                        <source src="{% static 'images/exerciselw.mp4' %}" type="video/mp4">
+                    </video>
+                </div>
+                <div class="blog-item">
+                    <h3>Advances in Pediatric Medicine</h3>
+                    <video width="100%" controls>
+                        <source src="{% static 'images/pediatriclw.mp4' %}" type="video/mp4">
+                    </video>
+                </div>
+                <div class="blog-item">
+                    <h3>Nutrition and Healthy Eating</h3>
+                    <video width="100%" controls>
+                        <source src="{% static 'images/Nutrition.mp4' %}" type="video/mp4">
+                    </video>
+                </div>
+                <div class="blog-item">
+                    <h3>Latest Innovations in Surgery</h3>
+                    <video width="100%" controls>
+                        <source src="{% static 'images/innovationslw.mp4' %}" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+       
+         <div class="section">
+            <div class="section-title">Patient Reviews</div>
+            <div class="reviews-container">
+                <div class="review-item">
+                    <img src="{% static 'images/agnes.jpg' %}" alt="Agnes Nisha" class="review-img">
+                    <p>"The staff was extremely professional and compassionate. My surgery went smoothly! 
+                    From the moment I walked in, I was treated with kindness and respect. 
+                    The doctors explained every step of the procedure in detail, making me feel at ease. 
+                    Post-surgery care was excellent, and I couldn’t have asked for better service."</p>
+                    <div class="stars">★★★★★</div>
+                    <strong>- Agnes Nisha</strong>
+                </div>
+                <div class="review-item">
+                    <img src="{% static 'images/safrin.jpg' %}" alt="Safrin" class="review-img">
+                    <p>"I felt at ease during my entire stay. Excellent doctors and facilities! 
+                    The hospital is well-maintained, and hygiene is given top priority. 
+                    The nursing staff was always available, responding promptly to my needs. 
+                    I was guided at every step, and the medical team ensured my treatment plan was clear and effective."</p>
+                    <div class="stars">★★★★★</div>
+                    <strong>- Safrin</strong>
+                </div>
+                <div class="review-item">
+                    <img src="{% static 'images/sheetal.jpg' %}" alt="Sheetal Sharini P" class="review-img">
+                    <p>"The nurses were attentive, and my recovery was well managed. Highly recommend! 
+                    They constantly checked on me, making sure I was comfortable. The doctors monitored my progress closely, 
+                    and I received personalized care throughout my stay. I am grateful for their dedication and professionalism."</p>
+                    <div class="stars">★★★★★</div>
+                    <strong>- Sheetal Sharini P</strong>
+                </div>
+                <div class="review-item">
+                    <img src="{% static 'images/lovi.jpg' %}" alt="Lovi" class="review-img">
+                    <p>"Prompt emergency services and very efficient staff. Saved my life! 
+                    The emergency team responded immediately and took quick action. 
+                    The doctors worked tirelessly to stabilize my condition, and I received the best possible treatment. 
+                    LifeWave Hospital truly prioritizes patient care above everything else."</p>
+                    <div class="stars">★★★★★</div>
+                    <strong>- Lovi</strong>
+                </div>
+                <div class="review-item">
+                    <img src="{% static 'images/kripala.jpg' %}" alt="Kripala" class="review-img">
+                    <p>"Amazing experience! The doctors took great care of me and explained everything clearly. 
+                    The consultation process was smooth, and the hospital environment was welcoming. 
+                    I was given a treatment plan that suited my needs perfectly, and the follow-up appointments were scheduled efficiently."</p>
+                    <div class="stars">★★★★★</div>
+                    <strong>- Kripala</strong>
+                </div>
+                <div class="review-item">
+                    <img src="{% static 'images/suky.jpg' %}" alt="Sherilda" class="review-img">
+                    <p>"The hospital environment is very clean and comfortable. Would definitely recommend! 
+                    The patient rooms are well-equipped, and the housekeeping staff ensures everything is sanitized regularly. 
+                    I felt safe and secure during my stay, knowing I was in capable hands."</p>
+                    <div class="stars">★★★★</div>
+                    <strong>- Sherilda</strong>
+                </div>
+                <div class="review-item">
+                    <img src="{% static 'images/sowndarya.jpg' %}" alt="Sowndarya Chandran" class="review-img">
+                    <p>"I was treated with great care and respect. The hospital services are top-notch. 
+                    The entire staff, from reception to medical professionals, was friendly and helpful. 
+                    Every concern I had was addressed immediately, making me feel valued as a patient."</p>
+                    <div class="stars">★★★★★</div>
+                    <strong>- Sowndarya Chandran</strong>
+                </div>
+                <div class="review-item">
+                    <img src="{% static 'images/sharon.png' %}" alt="Sharon Steffi" class="review-img">
+                    <p>"Fast and efficient service. The emergency team handled my case with urgency and expertise. 
+                    The ambulance arrived quickly, and the doctors immediately began treatment upon my arrival. 
+                    I owe my speedy recovery to their swift action and professional approach."</p>
+                    <div class="stars">★★★★★</div>
+                    <strong>- Sharon Steffi</strong>
+                </div>
+                <div class="review-item">
+                    <img src="{% static 'images/rosario.jpg' %}" alt="Rosaria" class="review-img">
+                    <p>"Great hospital with advanced facilities. The medical team was very supportive and knowledgeable. 
+                    I received world-class treatment at an affordable cost, and my health has significantly improved. 
+                    The physiotherapy team was excellent in guiding me through my rehabilitation."</p>
+                    <div class="stars">★★★★</div>
+                    <strong>- Rosario</strong>
+                </div>
+                <div class="review-item">
+                    <img src="{% static 'images/maya.png' %}" alt="Maya" class="review-img">
+                    <p>"The consultation process was smooth, and I received excellent treatment. Thank you, LifeWave Hospital! 
+                    The doctors took the time to listen to my concerns and provided a detailed diagnosis. 
+                    They explained every possible treatment option, allowing me to make an informed decision."</p>
+                    <div class="stars">★★★★★</div>
+                    <strong>- Maya Iyer</strong>
+                </div>
+                <div class="review-item">
+                    <img src="{% static 'images/david.jpg' %}" alt="Macsen" class="review-img">
+                    <p>"Highly skilled doctors and a well-equipped hospital. My recovery was faster than expected. 
+                    The technology used in the hospital is top-notch, ensuring accurate diagnosis and effective treatment. 
+                    I felt confident throughout my treatment journey, knowing I was in expert hands."</p>
+                    <div class="stars">★★★★★</div>
+                    <strong>- Macsen</strong>
+                </div>
+                <div class="review-item">
+                    <img src="{% static 'images/rebekah.jpg' %}" alt="Rovana" class="review-img">
+                    <p>"From admission to discharge, everything was handled efficiently. The staff genuinely cares! 
+                    The admission process was hassle-free, and I received immediate attention upon arrival. 
+                    The hospital's commitment to patient well-being is truly commendable."</p>
+                    <div class="stars">★★★★</div>
+                    <strong>- Rovana</strong>
+                </div>
+            </div>
+        </div>
+    
+    <div id="specialities-popup" class="popup-overlay">
+        <div class="popup-content">
+            <span class="close-btn" onclick="hidePopup()">&times;</span>
+            <h2 id="popup-title"></h2>
+
+            <section id="general-specialities" class="specialities" style="display: none;">
+                <div class="speciality">
+                    <img src="{% static 'images/generalmedicine.jpg' %}" alt="General Medicine">
+                    <h4>General Medicine</h4>
+                    <p>Diagnosis, prevention, and treatment of common diseases like fever, infections, and diabetes.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/pediatrics.jpg' %}" alt="Pediatrics">
+                    <h4>Pediatrics</h4>
+                    <p>Healthcare for infants, children, and teenagers, including vaccinations and disease management.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/dermatology.jpeg' %}" alt="Dermatology">
+                    <h4>Dermatology</h4>
+                    <p>Treatment of skin, hair, and nail conditions such as acne, eczema, and hair loss.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Internal Medicine.jpeg' %}" alt="Internal Medicine">
+                    <h4>Internal Medicine</h4>
+                    <p>Comprehensive diagnosis and treatment of adult diseases.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Obstetrics & Gynecology.jpeg' %}" alt="Obstetrics & Gynecology">
+                    <h4>Obstetrics & Gynecology</h4>
+                    <p>Women's reproductive health, pregnancy, and childbirth.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/ENT.jpeg' %}" alt="ENT">
+                    <h4>ENT (Ear, Nose, and Throat)</h4>
+                    <p>Treatment for ear infections, sinus problems, and throat disorders.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Ophthalmology.jpeg' %}" alt="Ophthalmology">
+                    <h4>Ophthalmology</h4>
+                    <p>Diagnosis and treatment of eye diseases and vision problems.</p>
+                </div>
+            </section>
+    
+            <section id="super-specialities" class="specialities" style="display: none;">
+                <div class="speciality">
+                    <img src="{% static 'images/Cardiology.jpg' %}" alt="Cardiology">
+                    <h4>Cardiology</h4>
+                    <p>Diagnosis and treatment of heart diseases, including heart attacks and hypertension.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Neurology.jpg' %}" alt="Neurology">
+                    <h4>Neurology</h4>
+                    <p>Specialized in brain and nervous system disorders such as strokes, epilepsy, and Parkinson's.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Oncology.png' %}" alt="Oncology">
+                    <h4>Oncology</h4>
+                    <p>Cancer diagnosis and treatment, including chemotherapy and radiation therapy.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/nephrology.jpg' %}" alt="Nephrology">
+                    <h4>Nephrology</h4>
+                    <p>Treatment of kidney-related diseases and dialysis.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/gastroenterology.jpg' %}" alt="Gastroenterology">
+                    <h4>Gastroenterology</h4>
+                    <p>Digestive system disorders, including liver and pancreas diseases.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/pulmonology.jpg' %}" alt="Pulmonology">
+                    <h4>Pulmonology</h4>
+                    <p>Treatment of lung diseases like asthma, COPD, and lung infections.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/rheumatology.jpg' %}" alt="Rheumatology">
+                    <h4>Rheumatology</h4>
+                    <p>Treatment of arthritis, autoimmune diseases, and joint disorders.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+ <!-- footer -->
+ <footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h2>Contact Us</h2>
+            <p>123, LifeWave Hospital, Yelanka, <br>Bangalore-560043.</p>
+            <p>Email: <a href="mailto:lifewave@hospital.com">lifewave@hospital.com</a></p>
+            <p>Phone: +91 8078709796</p>
+        </div>
+        <div class="footer-section">
+            <h2>Quick Links</h2>
+            <ul>
+                <li><a href="{% url 'clinical_services' %}">Services</a></li>
+                <li><a href="{% url 'doctor_list' %}">Our Doctors</a></li>
+                <li><a href="{% url 'book_appointment' %}">Book Appointment</a></li>
+                <li><a href="{% url 'home' %}#contact">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h2>Follow Us On</h2>
+            <div class="social-iconsfoot">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-copyright">
+        <p>&copy; 2025 Hospital Name. All Rights Reserved.</p>
+    </div>
+</footer>
+<link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+
+<script src="{% static 'js/index.js' %}"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        if (window.location.hash === "#contact") {
+            let contactSection = document.querySelector("#contact");
+            if (contactSection) {
+                contactSection.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+    });
+</script>
+
+<script>
+    function showPopup(specialityId) {
+        document.getElementById("specialities-popup").style.display = "block";
+        document.querySelectorAll(".specialities").forEach(section => section.style.display = "none");
+        document.getElementById(specialityId).style.display = "block";
+        document.getElementById("popup-title").innerText =
+            specialityId === "general-specialities" ? "General Specialities" : "Super Specialities";
+    }
+    function hidePopup() {
+        document.getElementById("specialities-popup").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

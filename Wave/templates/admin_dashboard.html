@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f7f7f7;
+        }
+        h1 {
+            margin-bottom: 20px;
+        }
+        h2 {
+            margin-top: 40px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .logout-container {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .logout-container .button {
+            background-color: #e67e22;
+            color: white;
+            padding: 7px 14px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .logout-container .button:hover {
+            background-color: #cf711f;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-bottom: 30px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+
+        td.actions {
+            width: 200px;
+        }
+
+        td.actions a {
+            margin-right: 8px;
+            padding: 6px 12px;
+            border-radius: 3px;
+            text-decoration: none;
+            font-size: 14px;
+            color: white;
+        }
+
+        td.actions a.edit {
+            background-color: #007bff;
+        }
+        td.actions a.edit:hover {
+            background-color: #0056b3;
+        }
+
+        td.actions a.delete {
+            background-color: #f44336;
+        }
+        td.actions a.delete:hover {
+            background-color: #a32929;
+        }
+    </style>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+
+    <div class="logout-container">
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="button">Logout</button>
+        </form>
+    </div>
+
+    <!-- Appointments Section -->
+    <h2>Appointments</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient Name</th>
+                <th>Department</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th class="actions">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for appointment in appointments %}
+            <tr>
+                <td>{{ appointment.id }}</td>
+                <td>{{ appointment.name }}</td>
+                <td>{{ appointment.department }}</td>
+                <td>{{ appointment.date }}</td>
+                <td>{{ appointment.time }}</td>
+                <td class="actions">
+                    <a href="{% url 'edit_appointment' appointment.id %}" class="edit">Edit</a>
+                    <a href="{% url 'delete_appointment' appointment.id %}" class="delete">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">No appointments found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Medical Tests Section -->
+    <h2>Medical Test Bookings</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient Name</th>
+                <th>Test Name</th>
+                <th>Date</th>
+                <th class="actions">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for test in medical_tests %}
+            <tr>
+                <td>{{ test.id }}</td>
+                <td>{{ test.patientName }}</td>
+                <td>{{ test.testType }}</td>
+                <td>{{ test.appointmentDate }}</td>
+                <td class="actions">
+                    <a href="{% url 'edit_medical_test' test.id %}" class="edit">Edit</a>
+                    <a href="{% url 'delete_medical_test' test.id %}" class="delete">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No medical test bookings found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Contact Messages Section -->
+    <h2>Contact Messages</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Submitted At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for contact in contacts %}
+            <tr>
+                <td>{{ contact.id }}</td>
+                <td>{{ contact.name }}</td>
+                <td>{{ contact.email }}</td>
+                <td>{{ contact.subject }}</td>
+                <td>{{ contact.message }}</td>
+                <td>{{ contact.submitted_at }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">No contact messages found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Doctor Appointments Section -->
+    <h2>Doctor Appointments</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Doctor Name</th>
+                <th>Patient Name</th>
+                <th>Patient Email</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th class="actions">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for doctor in doctors %}
+            <tr>
+                <td>{{ doctor.id }}</td>
+                <td>{{ doctor.doctor_name }}</td>
+                <td>{{ doctor.patient_name }}</td>
+                <td>{{ doctor.patient_email }}</td>
+                <td>{{ doctor.date }}</td>
+                <td>{{ doctor.time }}</td>
+                <td class="actions">
+                    <a href="{% url 'edit_doctor' doctor.id %}" class="edit">Edit</a>
+                    <a href="{% url 'delete_doctor' doctor.id %}" class="delete">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="7">No doctors found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Login Activity Section -->
+    <h2>Recent Login Activities</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Login Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for activity in login_activities %}
+            <tr>
+                <td>{{ activity.user.username }}</td>
+                <td>{{ activity.login_time|date:"Y-m-d H:i:s" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="2">No login activity found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

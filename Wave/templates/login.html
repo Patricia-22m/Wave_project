@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeWave Hospital</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="logohos">
+            <a href="#" class="logo"><img src="{% static 'images/lwlogo.png' %}" alt="LifeWave Hospital Logo"></a>
+        <nav class="navbar">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'clinical_services' %}"> Clinical Services</a>
+            <a href="{% url 'blog_review' %}">Blogs/Review</a>
+            <a href="{% url 'doctor_list' %}">Our Doctors</a>
+            <a href="{% url 'lifecheck' %}">LifeCheck</a>
+
+                
+         <div class="dropdown">
+            <a href="#" class="dropbtn">Specialities <span class="dropdown-icon">▾</span></a>                    
+            <div class="dropdown-content">
+                <a href="#" onclick="showPopup('general-specialities')">General Specialities</a>
+                <a href="#" onclick="showPopup('super-specialities')">Super Specialities</a>
+            </div>     
+
+            </nav>
+            <div class="plogin">
+                <a href="{% url 'home' %}"><button>Patient/AdminLogin</button></a>
+            </div>
+        </div>   
+    </header>
+    
+    <form method="POST" action="{% url 'login' %}" class="loginform" id="loginForm">
+        <p class="logintext">Patient/AdminLogin</p>
+        
+        {% csrf_token %}
+       <input type="text" name="username" id="username" placeholder="Username" required autocomplete="off">
+
+    <input type="password" name="password" id="password" placeholder="Password" required autocomplete="new-password">
+
+    <select name="user_type" id="user_type" required>
+        <option value="" disabled selected>Select User Type</option>
+        <option value="patient">Patient</option>
+        <option value="admin">Admin</option>
+    </select>
+        <button type="submit" class="btn">LOGIN</button>
+        
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <p class="{{ message.tags }}">{{ message }}</p>
+            {% endfor %}
+        </div>
+        {% endif %}    
+
+        <div class="text">
+            <p>Don't have an account? <a href="{% url 'signup' %}">Sign Up</a></p>
+        </div>
+    </form>
+
+    <div id="specialities-popup" class="popup-overlay">
+        <div class="popup-content">
+            <span class="close-btn" onclick="hidePopup()">&times;</span>
+            <h2 id="popup-title"></h2>
+
+            <section id="general-specialities" class="specialities" style="display: none;">
+                <!-- <h3>General Specialities</h3> -->
+                <div class="speciality">
+                    <img src="{% static 'images/generalmedicine.jpg' %}" alt="General Medicine">
+                    <h4>General Medicine</h4>
+                    <p>Diagnosis, prevention, and treatment of common diseases like fever, infections, and diabetes.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/pediatrics.jpg' %}" alt="Pediatrics">
+                    <h4>Pediatrics</h4>
+                    <p>Healthcare for infants, children, and teenagers, including vaccinations and disease management.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/dermatology.jpeg' %}" alt="Dermatology">
+                    <h4>Dermatology</h4>
+                    <p>Treatment of skin, hair, and nail conditions such as acne, eczema, and hair loss.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Internal Medicine.jpeg' %}" alt="Internal Medicine">
+                    <h4>Internal Medicine</h4>
+                    <p>Comprehensive diagnosis and treatment of adult diseases.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Obstetrics & Gynecology.jpeg' %}" alt="Obstetrics & Gynecology">
+                    <h4>Obstetrics & Gynecology</h4>
+                    <p>Women's reproductive health, pregnancy, and childbirth.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/ENT.jpeg' %}" alt="ENT">
+                    <h4>ENT (Ear, Nose, and Throat)</h4>
+                    <p>Treatment for ear infections, sinus problems, and throat disorders.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Ophthalmology.jpeg' %}" alt="Ophthalmology">
+                    <h4>Ophthalmology</h4>
+                    <p>Diagnosis and treatment of eye diseases and vision problems.</p>
+                </div>
+            </section>
+    
+            <section id="super-specialities" class="specialities" style="display: none;">
+                <!-- <h3>Super Specialities</h3> -->
+                <div class="speciality">
+                    <img src="{% static 'images/Cardiology.jpg' %}" alt="Cardiology">
+                    <h4>Cardiology</h4>
+                    <p>Diagnosis and treatment of heart diseases, including heart attacks and hypertension.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Neurology.jpg' %}" alt="Neurology">
+                    <h4>Neurology</h4>
+                    <p>Specialized in brain and nervous system disorders such as strokes, epilepsy, and Parkinson's.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Oncology.png' %}" alt="Oncology">
+                    <h4>Oncology</h4>
+                    <p>Cancer diagnosis and treatment, including chemotherapy and radiation therapy.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/nephrology.jpg' %}" alt="Nephrology">
+                    <h4>Nephrology</h4>
+                    <p>Treatment of kidney-related diseases and dialysis.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/gastroenterology.jpg' %}" alt="Gastroenterology">
+                    <h4>Gastroenterology</h4>
+                    <p>Digestive system disorders, including liver and pancreas diseases.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/pulmonology.jpg' %}" alt="Pulmonology">
+                    <h4>Pulmonology</h4>
+                    <p>Treatment of lung diseases like asthma, COPD, and lung infections.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/rheumatology.jpg' %}" alt="Rheumatology">
+                    <h4>Rheumatology</h4>
+                    <p>Treatment of arthritis, autoimmune diseases, and joint disorders.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="{% static 'js/index.js' %}"></script>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+    
+            // Remove any existing error message
+            const existingError = document.getElementById('js-error');
+            if (existingError) {
+                existingError.remove();
+            }
+    
+            if (username === '' || password === '') {
+                event.preventDefault(); // Stop form from submitting
+    
+                const errorPara = document.createElement('p');
+                errorPara.id = 'js-error';
+                errorPara.style.color = 'red';
+                errorPara.textContent = 'Username and password are required.';
+                
+                const form = document.getElementById('loginForm');
+                form.insertBefore(errorPara, form.querySelector('.text'));
+            }
+        });
+    </script>
+    
+    
+
+<script>
+    function showPopup(specialityId) {
+        document.getElementById("specialities-popup").style.display = "block";
+        document.querySelectorAll(".specialities").forEach(section => section.style.display = "none");
+        document.getElementById(specialityId).style.display = "block";
+        document.getElementById("popup-title").innerText =
+            specialityId === "general-specialities" ? "General Specialities" : "Super Specialities";
+    }
+
+    function hidePopup() {
+        document.getElementById("specialities-popup").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

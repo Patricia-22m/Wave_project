@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Slot Already Booked</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8f8;
+            padding: 40px;
+            text-align: center;
+        }
+        .error-container {
+            background-color: #fff;
+            max-width: 600px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .error-container h2 {
+            color: #dc3545;
+        }
+        .btn-back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 20px;
+            background-color: #dc3545;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+        .alert.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <div class="alert error">The selected slot is already booked.</div>
+        {% if doctor_name and date and time %}
+            <h2>Appointment Slot Unavailable</h2>
+            <p>Unfortunately, <strong>{{ doctor_name }}</strong> is already booked on <strong>{{ date }}</strong> at <strong>{{ time }}</strong>.</p>
+            <p>Please go back and choose another date or time slot.</p>
+        {% endif %}
+        <a href="{% url 'doctor_list' %}" class="btn-back">Choose Another Slot</a>
+    </div>
+</body>
+</html>

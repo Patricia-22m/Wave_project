@@ -1,0 +1,368 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeWave Hospital</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="https://kit.fontawesome.com/YOUR_KIT_CODE.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logohos">
+            <a href="#" class="logo"><img src="{% static 'images/lwlogo.png' %}"></a>
+        <nav class="navbar">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'clinical_services' %}"> Clinical Services</a>
+            <a href="{% url 'blog_review' %}">Blogs/Review</a>
+            <a href="{% url 'doctor_list' %}">Our Doctors</a>
+            <a href="{% url 'lifecheck' %}">LifeCheck</a>
+        <div class="dropdown">
+            <a href="#" class="dropbtn">Specialities <span class="dropdown-icon">▾</span></a>                    
+            <div class="dropdown-content">
+                <a href="#" onclick="showPopup('general-specialities')">General Specialities</a>
+                <a href="#" onclick="showPopup('super-specialities')">Super Specialities</a>
+            </div>   
+        </nav>
+        <div>
+        <div class="plogin">
+        <a href="{% url 'login' %}"><button>Patient/AdminLogin</button></a>
+        </div>
+        </div>
+        </div>
+        </header>
+        
+        <div class="testcontainer">
+            <form id="booking-form" method="POST" action="{% url 'lifecheck' %}">           
+            {% csrf_token %}         
+            <h1 class="form-title">Book Your Medical Test</h1>  
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                    <p class="{{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}    
+
+                <input class="form-input" type="text" id="patientName" name="patientName" placeholder="Name" required>
+    
+                <input class="form-input" type="tel" id="contactNumber" name="contactNumber" placeholder="Contact Number" pattern="[0-9]{10}" required>
+        
+                <input class="form-input" type="email" id="email" name="email" placeholder="Email" required>
+
+                <select class="form-select" id="testType" name="testType" required>
+                    <option value="">-- Choose Your Test --</option>
+                    <option value="Comprehensive Health Checkup">Comprehensive Health Checkup</option>
+                    <option value="Full Body MRI Scan">Full Body MRI Scan</option>
+                    <option value="Heart Health Screening">Heart Health Screening</option>
+                    <option value="ECG Scan">ECG Scan</option>
+                    <option value="Tread Mill Test">Tread Mill Test(TMT)</option>
+                    <option value="Cancer Screening">Cancer Screening</option>
+                    <option value="Hormone Panel Test">Hormone Panel Test</option>
+                    <option value="Vision and Eye Test">Vision and Eye Test</option>
+                    <option value="Dental Health Check">Dental Health Check</option>
+                    <option value="Pregnancy Test">Pregnancy Test</option>
+                </select>
+              
+<select id="payment_method" name="payment_method" class="form-select" onchange="togglePaymentFields()">
+    <option value="">-- Choose Payment Method --</option>
+    <option value="Cash">Cash</option>
+    <option value="UPI">UPI</option>
+    <option value="Credit">Credit Card</option>
+    <option value="Debit">Debit Card</option>
+</select>
+
+<!-- UPI Payment Field -->
+<div id="upi_fields" class="payment-section" style="display:none;">
+    <label for="upi_id">Enter UPI ID</label>
+    <input type="text" name="upi_id" id="upi_id" placeholder="e.g. username@upi">
+</div>
+<!-- Card Payment Fields -->
+<div class="payment-section" id="card_fields" style="display: none;">
+    <label>Card Number</label>
+    <input type="text" name="card_number" placeholder="Enter 16-digit card number">
+    
+    <label>Cardholder Name</label>
+    <input type="text" name="card_holder" placeholder="Name on card">
+    
+    <label>Expiry Date</label>
+    <input type="text" name="card_expiry" placeholder="MM/YYYY">
+    
+    <label>CVV</label>
+    <input type="text" name="card_cvv" placeholder="CVV">
+</div>
+                <label for="appointmentDate">Choose Date & Time</label>
+                <input type="datetime-local" id="appointmentDate" name="appointmentDate" required>
+                <button class="form-button" type="submit">Secure Your Booking</button>
+                 
+            </form>
+        </div>
+        
+
+{% if booking %}
+<!-- Popup Modal -->
+<div id="receiptModal" class="modal" style="display:block; position:fixed; top:0; left:0; width:100%; height:100%; background-color: rgba(0,0,0,0.5); z-index:1000;">
+
+    <div class="receipt-container" id="receipt-content" style="background-color:#fff; max-width:500px; margin:10% auto; padding:20px; border-radius:10px; position:relative; text-align:center; box-shadow:0 0 15px rgba(0,0,0,0.3);">
+        <span onclick="closeReceipt()" style="position:absolute; top:10px; right:15px; font-size:22px; cursor:pointer;">&times;</span>
+        <h2>Medical Test Receipt</h2>
+        <p><strong>Name:</strong> {{ booking.patientName }}</p>
+        <p><strong>Contact:</strong> {{ booking.contactNumber }}</p>
+        <p><strong>Email:</strong> {{ booking.email }}</p>
+        <p><strong>Test Type:</strong> {{ booking.testType }}</p>
+        <p><strong>Payment Mode:</strong> {{ booking.payment_method }}</p>
+        <p><strong>Appointment:</strong> {{ booking.appointmentDate }}</p>
+        <button onclick="downloadReceipt()" style="margin-top:10px; padding:10px 20px; background-color:#0066cc; color:white; border:none; border-radius:5px;">Download Receipt</button>
+    </div>
+</div>
+
+<script>
+    function closeReceipt() {
+        document.getElementById('receiptModal').style.display = 'none';
+    }
+
+    async function downloadReceipt() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        // Select the HTML element
+        const element = document.getElementById('receipt-content');
+
+        // Use html2canvas to convert the element to a canvas
+        const canvas = await html2canvas(element);
+
+        // Get image data from the canvas
+        const imgData = canvas.toDataURL('image/png');
+
+        // Calculate width and height for PDF (A4 size ratio)
+        const pdfWidth = 210; // A4 width in mm
+        const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+
+        // Add image to PDF
+        doc.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+
+        // Save the PDF
+        doc.save('test_receipt.pdf');
+    }
+</script>
+{% endif %}
+
+
+        
+        <div id="specialities-popup" class="popup-overlay">
+            <div class="popup-content">
+                <span class="close-btn" onclick="hidePopup()">&times;</span>
+                <h2 id="popup-title"></h2>
+                <section id="general-specialities" class="specialities" style="display: none;">
+                    <div class="speciality">
+                        <img src="{% static 'images/generalmedicine.jpg' %}" alt="General Medicine">
+                        <h4>General Medicine</h4>
+                        <p>Diagnosis, prevention, and treatment of common diseases like fever, infections, and diabetes.</p>
+                    </div>
+                    <div class="speciality">
+                        <img src="{% static 'images/pediatrics.jpg' %}" alt="Pediatrics">
+                        <h4>Pediatrics</h4>
+                        <p>Healthcare for infants, children, and teenagers, including vaccinations and disease management.</p>
+                    </div>
+                    <div class="speciality">
+                        <img src="{% static 'images/dermatology.jpeg' %}" alt="Dermatology">
+                        <h4>Dermatology</h4>
+                        <p>Treatment of skin, hair, and nail conditions such as acne, eczema, and hair loss.</p>
+                    </div>
+                    <div class="speciality">
+                        <img src="{% static 'images/Internal Medicine.jpeg' %}" alt="Internal Medicine">
+                        <h4>Internal Medicine</h4>
+                        <p>Comprehensive diagnosis and treatment of adult diseases.</p>
+                    </div>
+                    <div class="speciality">
+                        <img src="{% static 'images/Obstetrics & Gynecology.jpeg' %}" alt="Obstetrics & Gynecology">
+                        <h4>Obstetrics & Gynecology</h4>
+                        <p>Women's reproductive health, pregnancy, and childbirth.</p>
+                    </div>
+                    <div class="speciality">
+                        <img src="{% static 'images/ENT.jpeg' %}" alt="ENT">
+                        <h4>ENT (Ear, Nose, and Throat)</h4>
+                        <p>Treatment for ear infections, sinus problems, and throat disorders.</p>
+                    </div>
+                    <div class="speciality">
+                        <img src="{% static 'images/Ophthalmology.jpeg' %}" alt="Ophthalmology">
+                        <h4>Ophthalmology</h4>
+                        <p>Diagnosis and treatment of eye diseases and vision problems.</p>
+                    </div>
+                </section>
+        
+                <section id="super-specialities" class="specialities" style="display: none;">
+                    <div class="speciality">
+                        <img src="{% static 'images/Cardiology.jpg' %}" alt="Cardiology">
+                        <h4>Cardiology</h4>
+                        <p>Diagnosis and treatment of heart diseases, including heart attacks and hypertension.</p>
+                    </div>
+                    <div class="speciality">
+                        <img src="{% static 'images/Neurology.jpg' %}" alt="Neurology">
+                        <h4>Neurology</h4>
+                        <p>Specialized in brain and nervous system disorders such as strokes, epilepsy, and Parkinson's.</p>
+                    </div>
+                    <div class="speciality">
+                        <img src="{% static 'images/Oncology.png' %}" alt="Oncology">
+                        <h4>Oncology</h4>
+                        <p>Cancer diagnosis and treatment, including chemotherapy and radiation therapy.</p>
+                    </div>
+                    <div class="speciality">
+                        <img src="{% static 'images/nephrology.jpg' %}" alt="Nephrology">
+                        <h4>Nephrology</h4>
+                        <p>Treatment of kidney-related diseases and dialysis.</p>
+                    </div>
+                    <div class="speciality">
+                        <img src="{% static 'images/gastroenterology.jpg' %}" alt="Gastroenterology">
+                        <h4>Gastroenterology</h4>
+                        <p>Digestive system disorders, including liver and pancreas diseases.</p>
+                    </div>
+                    <div class="speciality">
+                        <img src="{% static 'images/pulmonology.jpg' %}" alt="Pulmonology">
+                        <h4>Pulmonology</h4>
+                        <p>Treatment of lung diseases like asthma, COPD, and lung infections.</p>
+                    </div>
+                    <div class="speciality">
+                        <img src="{% static 'images/rheumatology.jpg' %}" alt="Rheumatology">
+                        <h4>Rheumatology</h4>
+                        <p>Treatment of arthritis, autoimmune diseases, and joint disorders.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+ <!-- footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h2>Contact Us</h2>
+                <p>123, LifeWave Hospital, Yelanka, <br>Bangalore-560043.</p>
+                <p>Email: <a href="mailto:lifewave@hospital.com">lifewave@hospital.com</a></p>
+                <p>Phone: +91 8078709796</p>
+            </div>
+            <div class="footer-section">
+                <h2>Quick Links</h2>
+                <ul>
+                    <li><a href="{% url 'clinical_services' %}">Services</a></li>
+                    <li><a href="{% url 'doctor_list' %}">Our Doctors</a></li>
+                    <li><a href="{% url 'book_appointment' %}">Book Appointment</a></li>
+                    <li><a href="{% url 'home' %}#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h2>Follow Us On</h2>
+                <div class="social-iconsfoot">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2025 Hospital Name. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <link rel="https://kit.fontawesome.com/YOUR_KIT_CODE.js" crossorigin="anonymous">
+
+    <script src="{% static 'js/index.js' %}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (window.location.hash === "#contact") {
+                let contactSection = document.querySelector("#contact");
+                if (contactSection) {
+                    contactSection.scrollIntoView({ behavior: "smooth" });
+                }
+            }
+        });
+    </script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {  
+    const now = new Date();
+    const istOffset = 5.5 * 60 * 60 * 1000;
+    const istNow = new Date(now.getTime() + istOffset);
+    const isoNow = istNow.toISOString().slice(0, 16);
+    document.getElementById("appointmentDate").setAttribute("min", isoNow);
+    document.getElementById("payment_method").addEventListener("change", togglePaymentFields);
+    function togglePaymentFields() {
+    const method = document.getElementById("payment_method").value;
+    document.getElementById("upi_fields").style.display = (method === "UPI") ? "block" : "none";
+    document.getElementById("card_fields").style.display = (method === "Credit" || method === "Debit") ? "block" : "none";
+}
+    document.querySelector("#booking-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      let name = document.querySelector("input[name='patientName']").value.trim();
+      let phone = document.querySelector("input[name='contactNumber']").value.trim();
+      let email = document.querySelector("input[name='email']").value.trim();
+      let testType = document.querySelector("select[name='testType']").value;
+      let appointmentDate = document.querySelector("input[name='appointmentDate']").value;
+      let paymentMethod = document.querySelector("select[name='payment_method']").value;
+      const namePattern = /^[A-Za-z\s]+$/;
+      const phonePattern = /^[0-9]{10}$/;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!namePattern.test(name)) {
+        alert("❌ Please enter a valid name (letters and spaces only).");
+        return;
+      }
+      if (!phonePattern.test(phone)) {
+        alert("❌ Please enter a valid 10-digit contact number.");
+        return;
+      }
+      if (!emailPattern.test(email)) {
+        alert("❌ Please enter a valid email address.");
+        return;
+      }
+      if (testType === "") {
+        alert("⚠️ Please select the type of medical test.");
+        return;
+      }
+      if (appointmentDate === "") {
+        alert("⚠️ Please select a valid appointment date and time.");
+        return;
+      }
+      const selectedDateTime = new Date(appointmentDate);
+      if (selectedDateTime <= new Date()) {
+        alert("⚠️ Appointment must be set for a future date and time.");
+        return;
+      }
+      if (paymentMethod === "") {
+        alert("⚠️ Please select a payment method.");
+        return;
+      }
+      
+      this.submit();
+    });
+  });
+</script>
+
+    <script>
+    function showPopup(specialityId) {
+        document.getElementById("specialities-popup").style.display = "block";
+        document.querySelectorAll(".specialities").forEach(section => section.style.display = "none");
+        document.getElementById(specialityId).style.display = "block";
+        document.getElementById("popup-title").innerText =
+            specialityId === "general-specialities" ? "General Specialities" : "Super Specialities";
+    }
+    function hidePopup() {
+        document.getElementById("specialities-popup").style.display = "none";
+    }
+</script>
+<!-- <script>
+    document.getElementById("testType").addEventListener("change", function () {
+        const otherInput = document.getElementById("other_test_input");
+        if (this.value === "other") {
+            otherInput.style.display = "block";
+        } else {
+            otherInput.style.display = "none";
+        }
+    });
+</script> -->
+
+</body>
+</html>

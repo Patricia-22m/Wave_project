@@ -1,0 +1,330 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeWave Hospital</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="logohos">
+                <a href="#" class="logo"><img src="{% static 'images/lwlogo.png' %}"></a>
+        <nav class="navbar">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="{% url 'clinical_services' %}"> Clinical Services</a>
+            <a href="{% url 'blog_review' %}">Blogs/Review</a>
+            <a href="{% url 'doctor_list' %}">Our Doctors</a>
+            <a href="{% url 'lifecheck' %}">LifeCheck</a>
+
+        <div class="dropdown">
+                <a href="#" class="dropbtn">Specialities <span class="dropdown-icon">▾</span></a>                    
+                <div class="dropdown-content">
+                    <a href="#" onclick="showPopup('general-specialities')">General Specialities</a>
+                    <a href="#" onclick="showPopup('super-specialities')">Super Specialities</a>
+                </div>     
+        </nav>
+        <div>
+        <div class="plogin">
+        <a href="{% url 'login' %}"><button>Patient/AdminLogin</button></a>
+        </div>
+        </div>   
+    </header>
+
+    <div id="specialities-popup" class="popup-overlay">
+        <div class="popup-content">
+            <span class="close-btn" onclick="hidePopup()">&times;</span>
+            <h2 id="popup-title"></h2>
+            <section id="general-specialities" class="specialities" style="display: none;">
+                <div class="speciality">
+                    <img src="{% static 'images/generalmedicine.jpg' %}" alt="General Medicine">
+                    <h4>General Medicine</h4>
+                    <p>Diagnosis, prevention, and treatment of common diseases like fever, infections, and diabetes.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/pediatrics.jpg' %}" alt="Pediatrics">
+                    <h4>Pediatrics</h4>
+                    <p>Healthcare for infants, children, and teenagers, including vaccinations and disease management.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/dermatology.jpeg' %}" alt="Dermatology">
+                    <h4>Dermatology</h4>
+                    <p>Treatment of skin, hair, and nail conditions such as acne, eczema, and hair loss.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Internal Medicine.jpeg' %}" alt="Internal Medicine">
+                    <h4>Internal Medicine</h4>
+                    <p>Comprehensive diagnosis and treatment of adult diseases.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Obstetrics & Gynecology.jpeg' %}" alt="Obstetrics & Gynecology">
+                    <h4>Obstetrics & Gynecology</h4>
+                    <p>Women's reproductive health, pregnancy, and childbirth.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/ENT.jpeg' %}" alt="ENT">
+                    <h4>ENT (Ear, Nose, and Throat)</h4>
+                    <p>Treatment for ear infections, sinus problems, and throat disorders.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Ophthalmology.jpeg' %}" alt="Ophthalmology">
+                    <h4>Ophthalmology</h4>
+                    <p>Diagnosis and treatment of eye diseases and vision problems.</p>
+                </div>
+            </section>
+            <section id="super-specialities" class="specialities" style="display: none;">
+                <div class="speciality">
+                    <img src="{% static 'images/Cardiology.jpg' %}" alt="Cardiology">
+                    <h4>Cardiology</h4>
+                    <p>Diagnosis and treatment of heart diseases, including heart attacks and hypertension.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Neurology.jpg' %}" alt="Neurology">
+                    <h4>Neurology</h4>
+                    <p>Specialized in brain and nervous system disorders such as strokes, epilepsy, and Parkinson's.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/Oncology.png' %}" alt="Oncology">
+                    <h4>Oncology</h4>
+                    <p>Cancer diagnosis and treatment, including chemotherapy and radiation therapy.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/nephrology.jpg' %}" alt="Nephrology">
+                    <h4>Nephrology</h4>
+                    <p>Treatment of kidney-related diseases and dialysis.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/gastroenterology.jpg' %}" alt="Gastroenterology">
+                    <h4>Gastroenterology</h4>
+                    <p>Digestive system disorders, including liver and pancreas diseases.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/pulmonology.jpg' %}" alt="Pulmonology">
+                    <h4>Pulmonology</h4>
+                    <p>Treatment of lung diseases like asthma, COPD, and lung infections.</p>
+                </div>
+                <div class="speciality">
+                    <img src="{% static 'images/rheumatology.jpg' %}" alt="Rheumatology">
+                    <h4>Rheumatology</h4>
+                    <p>Treatment of arthritis, autoimmune diseases, and joint disorders.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+    <main class="home">
+    <div class="tagline"><h1>Enhancing Healthcare <br>Accessibility and Efficiency. </h1>
+    </div>
+    <span class="untag">" we ensure quality healthcare is accessible and  through advanced <br> technology, expert care, and patient-focused services."</span><br><br><br>
+    <div class="homebtn">
+        <a href="{% url 'book_appointment' %}"><button>Book Your Appointment</button></a>
+    </div>
+  
+    <!-- Features -->
+    <section class="info-section">
+        <div class="info-box emergency">
+           <i class="fas fa-ambulance"></i>
+           <h2>Emergency Cases</h2>
+           <p>If you need urgent medical care, call us immediately.</p>
+           <span class="phone-number">+91-98765-43210</span>
+       </div>
+   
+       <div class="info-box service">
+           <i class="fas fa-clock"></i>
+           <h2>24 Hour Service</h2>
+           <p>We are open 24/7 for all your medical needs.</p>
+           <span class="status" id="serviceStatus">Checking...</span>
+       </div>
+   
+       <div class="info-box working-hours">
+           <i class="fas fa-calendar-alt"></i>
+           <h2>Working Hours</h2>
+           <p>Visit us during our regular hours for consultations.</p>
+           <span class="hours">Mon - Sun: 8:00 AM - 10:00 PM</span>
+       </div>
+   </section>
+
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+   
+   <!-- hospital features -->
+   <section class="features">
+    <h2>Best Features of Our Hospital</h2>
+    <p>Providing exceptional healthcare with state-of-the-art facilities and expert medical professionals dedicated to your well-being.</p>
+    
+    <div class="feature">
+        <h3>Specialties</h3>
+        <p>Our hospital offers a wide range of medical specialties, including cardiology, neurology, pediatrics, dermatology, and more. Our expert specialists ensure the highest quality care tailored to each patient’s needs.</p>
+    </div>
+
+    <div class="feature">
+        <h3>Diagnostic</h3>
+        <p>We offer comprehensive diagnostic services, including MRI, CT scans, X-rays, and laboratory testing, ensuring accurate and timely detection of medical conditions for effective treatment plans.</p>
+    </div>
+
+    <div class="feature">
+        <h3>Psychology</h3>
+        <p>Our experienced psychologists provide compassionate mental health support, offering therapy and counseling for stress, anxiety, depression, and other psychological concerns to promote emotional well-being.</p>
+    </div>
+
+    <div class="feature">
+        <h3>General Treatment</h3>
+        <p>From routine check-ups to complex medical conditions, our general treatment services ensure high-quality care for all age groups with a patient-centered approach and personalized treatment plans.</p>
+    </div>
+</section>
+
+<section class="contact-section" id="contact">
+    <div class="contactcontainer">
+        <h2>Contact Us</h2>
+        <p>Get in touch with us for any medical assistance or inquiries.</p>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Hospital Address</h3>
+                <p>123, LifeWave Hospital, Yelanka,<br> Bangalore-560043.</p>
+                <h3>Phone</h3>
+                <p> +91 8078709796</p>
+                <h3>Email</h3>
+                <p>Email: <a href="mailto:lifewave@hospital.com">lifewave@hospital.com</a></p>
+                <h3>Working Hours</h3>
+                <p>Mon - Fri: 8:00 AM - 8:00 PM</p>
+                <p>Sat - Sun: 9:00 AM - 5:00 PM</p>
+            </div>
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                  {% if messages %}
+                  <div>
+                      {% for message in messages %}
+                          <p style="color: green;">{{ message }}</p>
+                      {% endfor %}
+                  </div>
+              {% endif %}
+        <form action="{% url 'home' %}" method="POST">
+            {% csrf_token %}                        
+                    <input type="text" name="name" placeholder="Your Name" required>
+                    <input type="email" name="email" placeholder="Your Email" required>
+                    <input type="text" name="subject" placeholder="Subject" required>
+                    <textarea name="message" placeholder="Your Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+        <div id="popupMessage" class="popup hidden">
+            <p id="popupText"></p>
+            <button onclick="closePopup()">OK</button>
+        </div>
+    </div>
+    
+    <style>
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 20px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            text-align: center;
+        }
+    
+        .popup button {
+            margin-top: 10px;
+            padding: 5px 10px;
+            background: rgb(122, 129, 134);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    
+        .hidden {
+            display: none;
+        }
+    </style>
+    </div>
+</section>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+    document.querySelector("#POST").addEventListener("submit", function (event) {
+    event.preventDefault(); 
+    let name = document.querySelector("input[name='name']").value.trim();
+    let email = document.querySelector("input[name='email']").value.trim();
+    let subject = document.querySelector("input[name='subject']").value.trim();
+    let message = document.querySelector("textarea[name='message']").value.trim();
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (name === "" || email === "" || subject === "" || message === "") {
+        alert("⚠️ Please fill out all fields.");
+    } else if (!emailPattern.test(email)) {
+        alert("❌ Please enter a valid email address.");
+    } else {
+        alert(`✅ Thank you, ${name}! Your message has been received.`);
+        this.reset();
+    }
+});
+});
+
+</script>
+
+    <!-- footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h2>Contact Us</h2>
+                <p>123, LifeWave Hospital, Yelanka, <br>Bangalore-560043.</p>
+                <p>Email: <a href="mailto:lifewave@hospital.com">lifewave@hospital.com</a></p>
+                <p>Phone: +91 8078709796</p>
+            </div>
+    
+            <div class="footer-section">
+                <h2>Quick Links</h2>
+                <ul>
+                    <li><a href="{% url 'clinical_services' %}">Services</a></li>
+                    <li><a href="{% url 'doctor_list' %}">Our Doctors</a></li>
+                    <li><a href="{% url 'book_appointment' %}">Book Appointment</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h2>Follow Us On</h2>
+                <div class="social-iconsfoot">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    
+        <div class="footer-copyright">
+            <p>&copy; 2025 Hospital Name. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <link rel="icon" href="{% static 'favicon.ico' %}" type="image/x-icon">
+    
+    <script src="{% static 'js/index.js' %}"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelector("a[href='#contact']").addEventListener("click", function (event) {
+                event.preventDefault(); 
+                document.querySelector("#contact").scrollIntoView({ behavior: "smooth" });
+            });
+        });
+    </script>
+
+    <script>
+        function showPopup(specialityId) {
+            document.getElementById("specialities-popup").style.display = "block";
+            document.querySelectorAll(".specialities").forEach(section => section.style.display = "none");
+            document.getElementById(specialityId).style.display = "block";
+            document.getElementById("popup-title").innerText =
+            specialityId === "general-specialities" ? "General Specialities" : "Super Specialities";
+        }
+        function hidePopup() {
+            document.getElementById("specialities-popup").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
